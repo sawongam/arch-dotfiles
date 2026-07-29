@@ -1,30 +1,50 @@
-font="Lucida Grande 10"
-
-#background-color=#303643
-#text-color=#f7f8f9
-#border-size=0
-#border-radius=#12px
-progress-color=#fa5aa4
-sort=-time
+font=Adwaita Sans 11
+anchor=top-right
 layer=overlay
-background-color=#383f4e
-text-color=#f7f8f9
-border-size=0
-border-radius=12
-max-icon-size=64
-default-timeout=5000
+sort=-time
+
+width=360
+height=130
+outer-margin=18
+margin=12
+padding=14,16
+border-size=1
+border-radius=18
+border-color=#3b4252
+background-color=#1a1e26f5
+text-color=#eceff4
+progress-color=over #81a1c1
+
+icons=1
+icon-location=left
+max-icon-size=42
+icon-border-radius=10
+markup=1
+actions=1
+default-timeout=4500
 ignore-timeout=1
+on-notify=exec ffplay -nodisp -autoexit -loglevel quiet -af volume=6dB /usr/share/sounds/freedesktop/stereo/message.oga
+
+format=<span size="8500" foreground="#81a1c1"><b>%a</b></span>\n<span size="12000"><b>%s</b></span>\n<span foreground="#9aa3b5">%b</span>
 
 [urgency=low]
-#border-color=#cccccc
+border-color=#3b4252
+default-timeout=3000
+format=<span size="8500" foreground="#7b8494"><b>%a</b></span>\n<span size="12000"><b>%s</b></span>\n<span foreground="#7b8494">%b</span>
 
 [urgency=normal]
-#border-color=#d08770
+border-color=#3b4252
 
 [urgency=high]
-#border-color=#bf616a
+border-color=#bf616a
+border-size=1
 default-timeout=0
+format=<span size="8500" foreground="#bf616a"><b>%a</b></span>\n<span size="12000"><b>%s</b></span>\n<span foreground="#d8a0a6">%b</span>
+on-notify=exec ffplay -nodisp -autoexit -loglevel quiet -af volume=6dB /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
 
 [category=mpd]
 default-timeout=2000
 group-by=category
+border-color=#3b4252
+on-notify=none
+format=<span size="8500" foreground="#b48ead"><b>%a</b></span>\n<span size="12000"><b>%s</b></span>\n<span foreground="#9aa3b5">%b</span>

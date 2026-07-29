@@ -9,7 +9,9 @@
     "tray"
   ],
   "modules-center": [
-    "custom/spotify"
+    "custom/spotify",
+    "custom/mic",
+    "custom/camera"
   ],
   "modules-right": [
     "custom/network",
@@ -26,7 +28,7 @@
     "format": " {}",
     "rewrite": {
       "(\\d\\. )?(.*) - Chromium": "<span color=\"#4285F4\"></span>  $2 ",
-      "nvim (.*)": "<span coplayerctl nextlor=\"#57A143\"></span>  $1",
+      "nvim (.*)": "<span color=\"#57A143\"></span>  $1",
       "nvim": "<span color=\"#57A143\">  Neovim</span> ",
       "ranger(.*)": "<span color=\"#ffffff\"></span>  $1",
       "kitty (.*)": "<span color=\"#ffffff\"></span>  $1",
@@ -102,7 +104,7 @@
   },
   "custom/network": {
     "exec": "~/.config/waybar/scripts/network_status.sh",
-    "interval": 1
+    "interval": 60
   },
   "custom/bluetooth": {
     "format": "{icon}",
@@ -114,7 +116,7 @@
   },
   "custom/battery": {
     "exec": "~/.config/waybar/scripts/battery_status.sh",
-    "interval": 1
+    "interval": 60
   },
   "custom/spotify": {
     "exec": "~/.config/waybar/scripts/spotify_status.sh",
@@ -124,5 +126,17 @@
     "on-scroll-down": "playerctl previous",
     "interval": 1,
     "tooltip": false
+  },
+  "custom/mic": {
+    "exec": "/home/ripple/.config/waybar/scripts/mic_status.sh",
+    "return-type": "json",
+    "interval": 2,
+    "tooltip": true
+  },
+  "custom/camera": {
+    "exec": "/home/ripple/.config/waybar/scripts/camera_status.sh",
+    "return-type": "json",
+    "interval": 2,
+    "tooltip": true
   }
 }

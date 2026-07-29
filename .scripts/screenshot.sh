@@ -1,7 +1,11 @@
 #!/bin/bash
 
-FILE_NAME="screenshot-$(date +%F-%T).png"
-FILE_PATH="${HOME}/screenshots/${FILE_NAME}"
-grim -t png "${FILE_PATH}"
-xclip -selection clipboard -t image/png < "${FILE_PATH}"
-notify-send 'Screenshot' -i "${FILE_PATH}" "${FILE_NAME}"
+DIR="$HOME/screenshots"
+mkdir -p "$DIR"
+
+FILE_NAME="screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"
+FILE_PATH="$DIR/$FILE_NAME"
+
+grim - | tee "$FILE_PATH" | wl-copy
+
+notify-send "Screenshot" -i "$FILE_PATH" "$FILE_NAME"

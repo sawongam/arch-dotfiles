@@ -35,6 +35,9 @@ FILES=(
   .config/zed/settings.json
   .config/systemd/user/battery-notify.service
   .config/systemd/user/battery-notify.timer
+  .config/wireplumber/wireplumber.conf.d/51-no-autoswitch.conf
+  .ideavimrc
+  .profile
 )
 
 # folders, relative to $HOME (mirrored: files removed live are removed here)
@@ -44,10 +47,22 @@ DIRS=(
   .config/waybar/scripts
 )
 
-# system files, copied into etc/ in the repo
+# system files, copied to the same path inside the repo (/etc/x -> etc/x).
+# Never add fstab, passwd/shadow, NetworkManager connections or anything with secrets.
 SYSTEM_FILES=(
   /etc/greetd/config.toml
   /etc/greetd/tuigreet.toml
+  /etc/pam.d/greetd
+  /etc/udev/rules.d/99-kbd-backlight-color.rules
+  /etc/udev/rules.d/99-refresh-rate.rules
+  /usr/local/bin/set-refresh-60.sh
+  /usr/local/bin/set-refresh-144.sh
+  /etc/tlp.conf
+  /etc/bluetooth/main.conf
+  /etc/systemd/resolved.conf
+  /etc/pacman.conf
+  /etc/default/grub
+  /etc/mkinitcpio.conf
 )
 
 # never copy backups and leftovers
@@ -79,7 +94,7 @@ mirror() { # mirror <src dir> <dest dir>
 
 for f in "${FILES[@]}"; do copy "$HOME/$f" "$REPO/$f"; done
 for d in "${DIRS[@]}"; do mirror "$HOME/$d" "$REPO/$d"; done
-for f in "${SYSTEM_FILES[@]}"; do copy "$f" "$REPO/etc/${f#/etc/}"; done
+for f in "${SYSTEM_FILES[@]}"; do copy "$f" "$REPO/${f#/}"; done
 
 # the old hyprlang-format wallpaper script in hypr/scripts is dead
 # (the real one is .scripts/random_wallpaper.sh), keep it out of the repo
@@ -94,6 +109,35 @@ else
   pacman -Qqem >"$REPO/packages/aurlist.txt"   # AUR / foreign packages
   systemctl list-unit-files --state=enabled --no-legend --no-pager \
     | awk '{print $1}' >"$REPO/packages/enabled-services.txt"
-  echo
-  git -C "$REPO" status --short -- . ':!.wallpapers'
+  systemctl --user list-unit-files --state=enabled --no-legend --no-pager \
+    | awk '{print $1}' >"$REPO/packages/enabled-user-services.txt"
+  # tools installed outside pacman (see packages/manual-installs.md)
+  if command -v npm &>/dev/null; then
+    npm ls -g --depth=0 --parseable 2>/dev/null | tail -n +2 | xargs -rn1 basename >"$REPO/packages/npm-global.txt"
+  fi
+  if command -v cargo &>/dev/null; then
+    cargo install --list 2>/dev/null | awk '/^[^ ]/ {print $1}' >"$REPO/packages/cargo.txt"
+    [[ -s $REPO/packages/cargo.txt ]] || rm -f "$REPO/packages/cargo.txt"
+  fi
+  if [[ -d $HOME/development/fvm/versions ]]; then
+    ls "$HOME/development/fvm/versions" >"$REPO/packages/flutter-versions.txt"
+  fi
 fi
+
+# leak check: warn about anything that looks private before you commit
+echo
+leaks=$(cd "$REPO" && git ls-files -co --exclude-standard -- . ':!.wallpapers' ':!sync.sh' \
+  | xargs -d '\n' grep -nIE \
+    -e '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' \
+    -e '(ghp_|gho_|github_pat_|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|xox[bp]-|AIza[0-9A-Za-z_-]{30})' \
+    -e 'BEGIN [A-Z ]*PRIVATE KEY' \
+    -e '(password|passwd|secret|api[_-]?key|token)[[:space:]]*[:=][[:space:]]*[^[:space:]]{6,}' \
+    -e '([0-9A-F]{2}:){5}[0-9A-F]{2}' 2>/dev/null || true)
+if [[ -n $leaks ]]; then
+  echo "!! Possible private data, check before committing:"
+  echo "$leaks" | sed 's/^/   /'
+else
+  echo "leak check: clean"
+fi
+
+((DRY)) || { echo; git -C "$REPO" status --short -- . ':!.wallpapers'; }

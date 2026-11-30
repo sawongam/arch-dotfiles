@@ -1,0 +1,3 @@
+opencode-wakatime
+pnpm
+vercel

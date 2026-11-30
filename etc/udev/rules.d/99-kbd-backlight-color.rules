@@ -1,0 +1,2 @@
+# Set keyboard backlight color at boot (default is white). Format: R G B (0-255)
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="rgb:kbd_backlight", RUN+="/bin/sh -c 'echo 255 0 0 > /sys%p/multi_intensity; cat /sys%p/brightness > /sys%p/brightness'"

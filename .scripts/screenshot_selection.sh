@@ -8,4 +8,4 @@ FILE_PATH="$DIR/$FILE_NAME"
 
 grim -g "$(slurp)" - | tee "$FILE_PATH" | wl-copy
 
-notify-send "Screenshot" -i "$FILE_PATH" "$FILE_NAME"
+notify-send -a Screenshot -i "$FILE_PATH" "Screenshot saved" "$FILE_NAME"

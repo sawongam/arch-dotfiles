@@ -23,4 +23,15 @@
 	<patterns>*</patterns>
 	<directories/>
 </action>
+<action>
+	<icon></icon>
+	<name>Open Cursor</name>
+	<submenu></submenu>
+	<unique-id>1786376229319086-1</unique-id>
+	<command>zed %f &amp;&amp; pkill thunar</command>
+	<description></description>
+	<range>*</range>
+	<patterns>*</patterns>
+	<directories/>
+</action>
 </actions>

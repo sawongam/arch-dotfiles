@@ -9,15 +9,15 @@
     "tray"
   ],
   "modules-center": [
-    "custom/spotify",
+    "custom/lyrics",
     "custom/mic",
     "custom/camera"
   ],
   "modules-right": [
     "custom/network",
     "temperature",
-    "memory",
-    "cpu",
+    "custom/memory",
+    "custom/cpu",
     "pulseaudio"
   ],
   "tray": {
@@ -61,7 +61,8 @@
   },
   "temperature": {
     "format": "{icon} {temperatureC}°C",
-    "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    "input-filename": "temp1_input",
     "critical-threshold": 80,
     "format-icons": [
       "",
@@ -69,13 +70,16 @@
       ""
     ]
   },
-  "memory": {
-    "format": " {}%",
-    "tooltip": "false"
+  "custom/memory": {
+    "exec": "~/.config/waybar/scripts/sysmon.py mem",
+    "return-type": "json",
+    "interval": 5,
+    "tooltip": true
   },
-  "cpu": {
-    "format": " {usage}%",
-    "tooltip": "false"
+  "custom/cpu": {
+    "exec": "~/.config/waybar/scripts/sysmon.py cpu",
+    "return-type": "json",
+    "tooltip": true
   },
   "pulseaudio": {
     "format": "{volume}% {icon}",
@@ -98,6 +102,7 @@
   },
   "clock": {
     "format": "{:%H:%M}",
+    "format-alt": "{:%a, %d %b  %H:%M}",
     "interval": 60,
     "tooltip": true,
     "tooltip-format": "{:%A, %d %B}"
@@ -116,25 +121,35 @@
   },
   "custom/battery": {
     "exec": "~/.config/waybar/scripts/battery_status.sh",
-    "interval": 60
+    "interval": 3
   },
-  "custom/spotify": {
-    "exec": "~/.config/waybar/scripts/spotify_status.sh",
-    "on-click": "playerctl play-pause",
-    "on-click-right": "playerctl next",
-    "on-scroll-up": "playerctl next",
-    "on-scroll-down": "playerctl previous",
-    "interval": 1,
-    "tooltip": false
+  "custom/lyrics": {
+    "return-type": "json",
+    "format": "{icon}{0}",
+    "hide-empty-text": true,
+    "format-icons": {
+      "playing": " ",
+      "paused": " ",
+      "music": " ",
+      "getting": " ",
+      "lyric": "",
+      "no_lyric": " "
+    },
+    "exec-if": "command -v waybar-lyric",
+    "exec": "~/.config/waybar/scripts/lyrics.py",
+    "on-click": "waybar-lyric play-pause",
+    "on-click-right": "pkill -USR1 -f 'waybar/scripts/lyrics.py'",
+    "on-scroll-up": "waybar-lyric next",
+    "on-scroll-down": "waybar-lyric previous"
   },
   "custom/mic": {
-    "exec": "/home/ripple/.config/waybar/scripts/mic_status.sh",
+    "exec": "~/.config/waybar/scripts/mic_status.sh",
     "return-type": "json",
     "interval": 2,
     "tooltip": true
   },
   "custom/camera": {
-    "exec": "/home/ripple/.config/waybar/scripts/camera_status.sh",
+    "exec": "~/.config/waybar/scripts/camera_status.sh",
     "return-type": "json",
     "interval": 2,
     "tooltip": true

@@ -1,9 +1,9 @@
-android-studio
-cursor-bin
-kiro-cli
+ccenter
 microsoft-edge-stable-bin
 neofetch
 swaylock-effects
-visual-studio-code-bin
+tuxedo-drivers-dkms
+waybar-lyric
 wl-gammarelay
 yay
+zed-bin

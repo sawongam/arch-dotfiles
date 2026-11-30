@@ -1,17 +1,13 @@
-UNIT FILE                          STATE   PRESET
-cloudflared.service                enabled disabled
-docker.service                     enabled disabled
-getty@.service                     enabled enabled
-greetd.service                     enabled disabled
-NetworkManager-dispatcher.service  enabled disabled
-NetworkManager-wait-online.service enabled disabled
-NetworkManager.service             enabled disabled
-ollama.service                     enabled disabled
-systemd-resolved.service           enabled enabled
-systemd-timesyncd.service          enabled enabled
-tlp.service                        enabled disabled
-systemd-userdbd.socket             enabled enabled
-remote-fs.target                   enabled enabled
-fstrim.timer                       enabled disabled
-
-14 unit files listed.
+ccenterd.service
+cloudflared.service
+getty@.service
+greetd.service
+NetworkManager-dispatcher.service
+NetworkManager-wait-online.service
+NetworkManager.service
+systemd-resolved.service
+systemd-timesyncd.service
+tlp.service
+systemd-userdbd.socket
+remote-fs.target
+fstrim.timer

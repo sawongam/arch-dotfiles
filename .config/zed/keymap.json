@@ -1,0 +1,49 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "alt-`": "terminal_panel::Toggle",
+      "shift-alt-`": "workspace::NewTerminal",
+      "alt-2": "git_panel::ToggleFocus",
+      "alt-x": "zed::Extensions",
+      "shift-alt-k": "git::Commit",
+      "shift shift": "file_finder::Toggle",
+      "ctrl-l": "agent::ToggleFocus"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-l": "agent::ToggleFocus"
+    }
+  },
+  {
+    "context": "GitPanel",
+    "bindings": {
+      "alt-k": "git::GenerateCommitMessage"
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-shift-s": ["task::Spawn", { "task_name": "Flutter: Hot Restart" }],
+      "ctrl-f5": ["task::Spawn", { "task_name": "Flutter: Hot Reload" }],
+      "ctrl-shift-f5": ["task::Spawn", { "task_name": "Flutter: Hot Restart" }],
+      "ctrl-alt-shift-d": ["task::Spawn", { "task_name": "Flutter: Open DevTools" }]
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-shift-s": ["task::Spawn", { "task_name": "Flutter: Hot Restart" }],
+      "ctrl-f5": ["task::Spawn", { "task_name": "Flutter: Hot Reload" }],
+      "ctrl-shift-f5": ["task::Spawn", { "task_name": "Flutter: Hot Restart" }]
+    }
+  },
+  {
+    "context": "Editor && extension == dart",
+    "bindings": {
+      "ctrl-s": ["task::Spawn", { "task_name": "Flutter: Hot Reload" }]
+    }
+  }
+]

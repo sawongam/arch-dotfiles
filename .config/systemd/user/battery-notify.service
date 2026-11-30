@@ -1,0 +1,6 @@
+[Unit]
+Description=Check laptop battery and notify when low
+
+[Service]
+Type=oneshot
+ExecStart=%h/.scripts/battery_notify.sh

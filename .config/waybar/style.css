@@ -15,9 +15,9 @@
 
 /* Module chips */
 #custom-powermenu,
-#cpu,
+#custom-cpu,
 #temperature,
-#memory,
+#custom-memory,
 #workspaces,
 #clock,
 #window,
@@ -25,7 +25,7 @@
 #custom-updates,
 #custom-network,
 #custom-battery,
-#custom-spotify,
+#custom-lyrics,
 #custom-bluetooth,
 #custom-mic,
 #custom-camera {
@@ -37,14 +37,14 @@
 }
 
 #custom-powermenu:hover,
-#cpu:hover,
+#custom-cpu:hover,
 #temperature:hover,
-#memory:hover,
+#custom-memory:hover,
 #clock:hover,
 #pulseaudio:hover,
 #custom-network:hover,
 #custom-battery:hover,
-#custom-spotify:hover,
+#custom-lyrics:hover,
 #custom-bluetooth:hover,
 #custom-mic.active:hover,
 #custom-camera.active:hover {
@@ -86,11 +86,6 @@
   color: #eceff4;
 }
 
-#custom-spotify {
-  color: #c5ccd6;
-  padding-left: 12px;
-  padding-right: 12px;
-}
 
 #custom-network {
   color: #b48ead;
@@ -100,11 +95,11 @@
   color: #a3be8c;
 }
 
-#memory {
+#custom-memory {
   color: #ebcb8b;
 }
 
-#cpu {
+#custom-cpu {
   color: #81a1c1;
 }
 
@@ -164,4 +159,23 @@ tooltip {
 tooltip label {
   color: #d8dee9;
   padding: 2px 4px;
+}
+
+#custom-lyrics {
+  color: #c5ccd6;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+#custom-lyrics.lyric {
+  color: #a3be8c;
+}
+
+#custom-lyrics.paused {
+  color: #6b7385;
+}
+
+/* Monospace tooltip so per-app columns line up */
+tooltip label {
+  font-family: monospace;
 }

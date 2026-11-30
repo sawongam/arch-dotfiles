@@ -1,7 +1,5 @@
 <div align="center">
 
-# 🌌 arch-dotfiles
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=20&pause=1000&color=58A6FF&center=true&vCenter=true&width=650&lines=btw+I+use+Arch;Hyprland%2C+but+make+it+Lua;Zero+gaps.+Zero+borders.+Zero+regrets.;Blur+on+everything" />
   <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=20&pause=1000&color=0969DA&center=true&vCenter=true&width=650&lines=btw+I+use+Arch;Hyprland%2C+but+make+it+Lua;Zero+gaps.+Zero+borders.+Zero+regrets.;Blur+on+everything" />
@@ -47,12 +45,6 @@
 | 🚪 **Login** | greetd + tuigreet |
 | 📁 **Files** | Thunar |
 | 🌙 **Night light** | wl-gammarelay, gets warmer as the day goes on |
-
-<div align="center">
-<img src="https://skillicons.dev/icons?i=arch,linux,bash,lua,py,git&theme=dark" />
-</div>
-
-<br>
 
 ## 📊 Waybar, but smarter
 
@@ -140,15 +132,6 @@ The files in `etc/` and `usr/` go to the same paths under `/`. Pick only the one
 For a full restore from scratch, follow [`packages/manual-installs.md`](packages/manual-installs.md).
 
 </details>
-
-## 🔄 Staying in sync
-
-```bash
-./sync.sh --dry-run   # see what changed on the system
-./sync.sh             # copy it into the repo
-```
-
-It only copies files on its list, removes scripts you deleted on the system, skips `.bak` files and regenerates the package lists. It also runs a **leak check** that warns you about emails, tokens, keys or passwords before anything gets committed. 🔐
 
 <br>
 
